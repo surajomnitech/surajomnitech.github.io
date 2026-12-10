@@ -9,267 +9,370 @@
 <meta property="og:description" content="Ruby on Rails, full-stack web development and Agile delivery. Almost 20 years in the software industry.">
 <meta property="og:type" content="profile">
 <meta property="og:image" content="https://surajomnitech.github.io/photo.jpg">
+<meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f6f3;
-    --surface: #ffffff;
-    --text: #1c1d21;
-    --muted: #5d6068;
-    --line: #e4e2dc;
-    --accent: #9b1c1c;      /* Rails-adjacent deep red, used sparingly */
-    --accent-soft: #f6e8e6;
-    --chip: #f0eee9;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141518;
-      --surface: #1c1d21;
-      --text: #ecebe8;
-      --muted: #a3a5ab;
-      --line: #2e3036;
-      --accent: #f08b7f;
-      --accent-soft: #2c1f1e;
-      --chip: #25272c;
-    }
+    --navy: #0b2f6b;
+    --navy-deep: #082554;
+    --blue: #1aa7e1;
+    --blue-soft: #e3f4fc;
+    --side: #e9ebee;
+    --page: #ffffff;
+    --backdrop: #d9dee6;
+    --text: #2c313a;
+    --muted: #5b6270;
+    --line: #dfe3e9;
+    --side-w: 330px;
+    --head-h: 230px;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--backdrop);
     color: var(--text);
-    font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 15.5px/1.65 "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  a { color: var(--navy); }
+  a:hover { color: var(--blue); }
 
-  .wrap {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 48px 24px 64px;
+  .sheet {
+    position: relative;
+    max-width: 1140px;
+    margin: 32px auto;
+    background: var(--page);
+    box-shadow: 0 10px 40px rgba(11, 47, 107, 0.18);
+    overflow: hidden;
     display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 56px;
+    grid-template-columns: var(--side-w) 1fr;
   }
+
+  /* ---------- header band with angled stripes ---------- */
+  .top {
+    position: absolute; inset: 0 0 auto 0; height: var(--head-h); z-index: 1;
+    pointer-events: none;
+  }
+  .top .stripe-blue, .top .stripe-navy, .top .stripe-thin {
+    position: absolute; inset: 0;
+  }
+  .top .stripe-blue  { background: var(--blue);  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 70%); }
+  .top .stripe-navy  { background: var(--navy);  clip-path: polygon(0 0, 100% 0, 100% 86%, 0 58%); }
+  .top .stripe-thin  { background: var(--blue);  clip-path: polygon(18% 0, 46% 0, 21% 40%, 15% 40%); opacity: .9; }
+  .top .titles {
+    position: absolute; left: var(--side-w); right: 0; top: 34px;
+    text-align: center; color: #fff; pointer-events: auto;
+  }
+  .top h1 {
+    margin: 0; font-size: 44px; font-weight: 800; line-height: 1.1;
+    letter-spacing: 0.02em; text-transform: uppercase;
+  }
+  .top .role {
+    margin: 8px 0 0; font-size: 16px; font-weight: 600;
+    letter-spacing: 0.22em; text-transform: uppercase; color: #cfe9f8;
+  }
+  .top .role span { display: block; font-size: 13px; letter-spacing: 0.16em; color: #9fd8f3; margin-top: 4px; font-weight: 600; }
 
   /* ---------- sidebar ---------- */
-  aside { position: sticky; top: 48px; align-self: start; }
+  aside {
+    background: var(--side);
+    padding: 30px 30px 40px;
+    position: relative;
+  }
   .photo {
-    width: 168px; height: 168px; border-radius: 50%;
-    overflow: hidden; background: var(--accent-soft);
+    position: relative; z-index: 2;
+    width: 230px; height: 230px; margin: 0 auto;
+    border-radius: 50%; overflow: hidden;
+    border: 10px solid #fff; background: var(--blue-soft);
+    box-shadow: 0 6px 22px rgba(8, 37, 84, 0.25);
     display: grid; place-items: center;
-    border: 1px solid var(--line);
   }
   .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .photo .initials {
-    font: 600 52px/1 "Source Serif 4", Georgia, serif; color: var(--accent);
+  .photo .initials { font-size: 64px; font-weight: 800; color: var(--navy); }
+
+  .side-h {
+    margin: 36px 0 16px; text-align: center;
+    color: var(--navy); font-size: 25px; font-weight: 800;
+    letter-spacing: 0.03em; text-transform: uppercase;
   }
-  h1 {
-    font: 600 34px/1.15 "Source Serif 4", Georgia, serif;
-    margin: 24px 0 6px; letter-spacing: -0.01em;
+  .contact { list-style: none; padding: 0; margin: 0; }
+  .contact li {
+    display: flex; align-items: center; gap: 14px;
+    padding: 7px 0; font-size: 14.5px; word-break: break-word;
   }
-  .role { color: var(--muted); margin: 0 0 20px; font-size: 15px; }
-  .contact { list-style: none; padding: 0; margin: 0 0 24px; font-size: 15px; }
-  .contact li { padding: 6px 0; border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
-  .contact li:last-child { border-bottom: 1px solid var(--line); }
-  .contact svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
+  .contact .ic {
+    flex: none; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--blue); color: #fff; display: grid; place-items: center;
+    box-shadow: 0 2px 6px rgba(26, 167, 225, 0.35);
+  }
+  .contact .ic svg { width: 18px; height: 18px; }
+  .contact a { color: var(--text); text-decoration: none; }
+  .contact a:hover { color: var(--blue); }
+
+  .skills { margin: 0; }
+  .skills dt { font-weight: 700; color: var(--navy); font-size: 14.5px; margin-top: 12px; }
+  .skills dd { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+
   .open {
-    display: inline-block; font-size: 13px; font-weight: 500;
-    padding: 6px 12px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent);
+    display: block; margin: 30px auto 0; width: fit-content;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+    padding: 8px 16px; border-radius: 999px;
+    background: var(--navy); color: #fff;
+    box-shadow: 4px 0 0 var(--blue);
   }
 
-  /* ---------- main ---------- */
-  section { margin-bottom: 48px; }
-  h2 {
-    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--muted); margin: 0 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  /* ---------- main column ---------- */
+  main { padding: calc(var(--head-h) + 10px) 48px 30px 44px; }
+  section { margin-bottom: 40px; }
+
+  .pill {
+    display: inline-block; margin: 0 0 22px;
+    background: var(--navy); color: #fff;
+    font-size: 22px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase;
+    padding: 9px 40px 9px 34px; border-radius: 999px;
+    box-shadow: 7px 0 0 var(--blue);
   }
-  .lead { font-size: 19px; line-height: 1.55; margin: 0 0 14px; }
-  .about p { margin: 0 0 14px; color: var(--text); }
 
-  .job { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
-  .job:first-of-type { border-top: 0; padding-top: 0; }
-  .when { color: var(--muted); font-size: 14px; padding-top: 2px; }
-  .job h3 { margin: 0; font-size: 17px; font-weight: 600; }
-  .org { color: var(--muted); font-size: 15px; margin: 2px 0 8px; }
-  .job ul { margin: 0; padding-left: 18px; }
-  .job li { margin: 4px 0; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .tag { font-size: 12.5px; padding: 3px 9px; border-radius: 6px; background: var(--chip); color: var(--muted); }
+  .lead { font-size: 17px; line-height: 1.6; margin: 0 0 12px; color: var(--text); font-weight: 600; }
+  .about p { margin: 0 0 12px; }
 
+  /* timeline */
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl > li {
+    display: grid; grid-template-columns: 96px 30px 1fr;
+    position: relative; padding-bottom: 26px;
+  }
+  .tl > li::before {           /* vertical line */
+    content: ""; position: absolute; left: 96px; margin-left: 14px;
+    top: 10px; bottom: -10px; width: 3px; background: var(--navy);
+  }
+  .tl > li:last-child::before { bottom: 18px; }
+  .tl .when { color: var(--navy); font-weight: 800; font-size: 15px; line-height: 1.35; text-align: right; padding-right: 4px; }
+  .tl .when span { display: block; }
+  .tl .dot {
+    position: relative; z-index: 1; justify-self: center;
+    width: 17px; height: 17px; margin-top: 3px; border-radius: 50%;
+    background: var(--navy); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--navy);
+  }
+  .tl h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.4; }
+  .org { color: var(--muted); font-size: 14px; margin: 2px 0 6px; font-weight: 600; }
+  .tl ul { margin: 0; padding-left: 18px; }
+  .tl ul li { margin: 3px 0; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--navy); }
+
+  /* projects */
   .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
   .card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-    padding: 18px 18px 16px; display: flex; flex-direction: column;
+    background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--blue);
+    border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column;
+    box-shadow: 0 2px 10px rgba(11, 47, 107, 0.06);
   }
-  .card h3 { margin: 0 0 6px; font-size: 16px; }
-  .card p { margin: 0 0 10px; font-size: 15px; color: var(--muted); flex: 1; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.02em; }
+  .card p { margin: 0 0 10px; font-size: 14.5px; color: var(--muted); flex: 1; }
   .card .tags { margin-top: 0; }
-  .card a.more { font-size: 14px; margin-top: 12px; font-weight: 500; }
+  .card a.more { font-size: 14px; margin-top: 12px; font-weight: 700; text-decoration: none; color: var(--blue); }
+  .card a.more:hover { color: var(--navy); }
 
-  .skills { display: grid; grid-template-columns: 170px 1fr; gap: 10px 20px; margin: 0; }
-  .skills dt { font-weight: 600; font-size: 15px; }
-  .skills dd { margin: 0; color: var(--muted); font-size: 15px; }
+  /* ---------- footer band ---------- */
+  .foot {
+    grid-column: 1 / -1; position: relative; height: 150px; margin-top: -10px;
+  }
+  .foot .stripe-blue { position: absolute; inset: 0; background: var(--blue); clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 100%); }
+  .foot .stripe-navy { position: absolute; inset: 0; background: var(--navy); clip-path: polygon(0 50%, 100% 22%, 100% 100%, 0 100%); }
+  .foot .stripe-thin { position: absolute; inset: 0; background: var(--blue); clip-path: polygon(62% 100%, 70% 62%, 74% 62%, 68% 100%); }
+  .foot p {
+    position: absolute; left: 44px; bottom: 26px; margin: 0;
+    color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 0.14em;
+  }
+  .foot p small { display: block; font-size: 12px; font-weight: 400; letter-spacing: 0.04em; color: #b9d4ee; margin-top: 2px; }
 
-  .edu { display: grid; gap: 12px; }
-  .edu div { display: flex; justify-content: space-between; gap: 16px; }
-  .edu strong { font-weight: 600; }
-  .edu span { color: var(--muted); font-size: 15px; white-space: nowrap; }
-
-  footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 18px; }
-
+  /* ---------- small screens ---------- */
   @media (max-width: 860px) {
-    .wrap { grid-template-columns: 1fr; gap: 32px; padding: 32px 16px 48px; }
-    aside { position: static; text-align: left; }
-    .photo { width: 120px; height: 120px; }
-    .photo .initials { font-size: 40px; }
-    h1 { font-size: 30px; margin-top: 18px; }
-    .job { grid-template-columns: 1fr; gap: 4px; }
-    .projects { grid-template-columns: 1fr; }
-    .skills { grid-template-columns: 1fr; gap: 2px; }
-    .skills dd { margin-bottom: 10px; }
-    .lead { font-size: 17px; }
+    :root { --head-h: 190px; }
+    .sheet { grid-template-columns: 1fr; margin: 0; box-shadow: none; }
+    .top .titles { left: 16px; right: 16px; top: 26px; }
+    .top h1 { font-size: 32px; }
+    .top h1 { font-size: 30px; }
+    .top .role { font-size: 12.5px; letter-spacing: 0.12em; }
+    .top .role span { font-size: 10.5px; letter-spacing: 0.06em; }
+    .top .stripe-thin { display: none; }
+    aside { padding: calc(var(--head-h) - 36px) 16px 28px; }
+    .photo { width: 170px; height: 170px; border-width: 8px; }
+    .side-h { margin-top: 26px; font-size: 21px; }
+    .contact { max-width: 360px; margin: 0 auto; }
+    .skills { max-width: 520px; margin: 0 auto; }
+    main { padding: 30px 16px 10px; }
+    .pill { font-size: 19px; padding: 8px 30px 8px 24px; }
+    .tl > li { grid-template-columns: 70px 26px 1fr; }
+    .tl > li::before { left: 70px; margin-left: 11.5px; }
+    .tl .when { font-size: 13px; }
+    .foot { height: 120px; }
+    .foot p { left: 16px; bottom: 20px; font-size: 12.5px; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="sheet">
+
+  <header class="top">
+    <div class="stripe-blue"></div>
+    <div class="stripe-navy"></div>
+    <div class="stripe-thin"></div>
+    <div class="titles">
+      <h1>Suraj Wijethunge</h1>
+      <p class="role">Software Engineer &amp; Consultant<span>Ruby on Rails · Full Stack · Agile Delivery</span></p>
+    </div>
+  </header>
 
   <aside>
     <div class="photo">
-      <img src="photo.jpg" alt="Suraj Wijethunge" width="168" height="168"
+      <img src="photo.jpg" alt="Suraj Wijethunge" width="230" height="230"
            onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'initials',textContent:'SW'}))">
     </div>
-    <h1>Suraj Wijethunge</h1>
-    <p class="role">Software Engineer &amp; Consultant<br>Ruby on Rails · Full Stack · Agile Delivery</p>
+
+    <h2 class="side-h">Contact</h2>
     <ul class="contact">
       <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
         <a href="mailto:suraj145@gmail.com">suraj145@gmail.com</a>
       </li>
       <li>
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.880-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.680 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></span>
         <a href="https://github.com/surajomnitech">github.com/surajomnitech</a>
       </li>
       <!-- LinkedIn: add your profile URL and remove the comment markers
       <li>
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></span>
         <a href="https://www.linkedin.com/in/YOUR-PROFILE">LinkedIn</a>
       </li>
       -->
       <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
         Sri Lanka · open to remote
       </li>
     </ul>
+
+    <h2 class="side-h">Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>Ruby, JavaScript, TypeScript, C#, VB.NET, SQL</dd>
+      <dt>Back end</dt><dd>Ruby on Rails, REST APIs, Devise, Pundit, .NET Core, Entity Framework</dd>
+      <dt>Front end</dt><dd>React, Redux, Next.js, HTML, CSS, Bootstrap, Tailwind CSS</dd>
+      <dt>Data &amp; search</dt><dd>PostgreSQL, MS SQL Server, Elasticsearch, Firebase</dd>
+      <dt>Cloud &amp; tools</dt><dd>AWS (Lambda, S3), Docker, Heroku, Git, GitHub, Linux</dd>
+      <dt>Testing</dt><dd>RSpec, FactoryBot, Minitest</dd>
+      <dt>Ways of working</dt><dd>Agile / Scrum, AI tools for development (Claude, ChatGPT and others)</dd>
+    </dl>
+
     <span class="open">Open to Rails &amp; full-stack roles</span>
   </aside>
 
   <main>
     <section class="about">
-      <h2>About</h2>
+      <h2 class="pill">About</h2>
       <p class="lead">Software engineer with almost 20 years in the software industry, working mainly as a contract consultant on production Ruby on Rails applications for teams in the UK, Denmark and Sri Lanka.</p>
       <p>I join teams to deliver defined pieces of work: building and maintaining features, REST APIs and databases, reviewing pull requests, deploying to production, fixing live bugs and helping new developers get up to speed. I work across the back end (Ruby on Rails, PostgreSQL, AWS, Docker, Elasticsearch, RSpec) and the front end (React, JavaScript, TypeScript).</p>
       <p>Earlier in my career I was a Team Lead, Senior Scrum Master, Project Manager and Agile Trainer, so I'm comfortable clarifying requirements with customers, planning and estimating work, and delivering in sprints. Since 2025 I've also built websites for business clients, designed a school management system and supported software pre-sales. I'm experienced in using AI tools such as Claude and ChatGPT in development work.</p>
     </section>
 
     <section>
-      <h2>Experience</h2>
-
-      <div class="job">
-        <div class="when">Apr 2025 – Present</div>
-        <div>
-          <h3>Freelance Software Developer &amp; Technology Consultant</h3>
-          <p class="org">Self-employed · Remote</p>
-          <ul>
-            <li>Designing a school management system for a private education client: fee payments first, then payroll. Currently at the pre-sales stage.</li>
-            <li>Built business websites for Frosstec Lanka (commercial refrigeration) and Ceylon Perla.</li>
-                        <li>Supported pre-sales of HRMS, POS, inventory and e-commerce software, and produced website and marketing content for clients.</li>
-          </ul>
-          <div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span></div>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="when">Feb – Mar 2025</div>
-        <div>
-          <h3>Software Engineer (Ruby on Rails)</h3>
-          <p class="org">Swivel Group, Sri Lanka · Contract consultant, short-term engagement</p>
-          <ul>
-            <li>Built a barcode reading workflow with AWS Lambda and a state machine to populate invoice data automatically.</li>
-          </ul>
-          <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">AWS Lambda</span></div>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="when">May – Nov 2024</div>
-        <div>
-          <h3>Software Engineer</h3>
-          <p class="org">FlightLogger, Denmark · Contract consultant, short-term engagement</p>
-          <ul>
-            <li>Delivered a defined set of enhancements to a production Ruby on Rails and PostgreSQL application.</li>
-            <li>Built front-end features with React, JavaScript and TypeScript.</li>
-          </ul>
-          <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">TypeScript</span></div>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="when">Sep 2022 – Apr 2024</div>
-        <div>
-          <h3>Software Engineer</h3>
-          <p class="org">IUCN UK Branch via Exroasia · Contract consultant</p>
-          <ul>
-            <li>Worked with IUCN's Biodiversity team on systems behind the IUCN Red List of Threatened Species, which holds more than 170,000 species assessments.</li>
-            <li>Developed web applications, databases and REST APIs; reviewed pull requests, deployed to production and fixed live bugs.</li>
-            <li>Helped new developers get up to speed.</li>
-          </ul>
-          <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">PostgreSQL</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">RSpec</span><span class="tag">Elasticsearch</span></div>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="when">Jan 2019 – Aug 2022</div>
-        <div>
-          <h3>Full Stack Software Engineer</h3>
-          <p class="org">Freelance · Remote</p>
-          <ul>
-            <li>Full-stack development, website design and ERP solution support for various projects.</li>
-          </ul>
-          <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">React</span><span class="tag">.NET Core</span><span class="tag">SQL Server</span></div>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="when">Mar 2016 – Feb 2018</div>
-        <div>
-          <h3>Project Manager · Senior Scrum Master</h3>
-          <p class="org">Rezgateway (Pvt) Ltd &amp; Epic Lanka (Pvt) Ltd · Colombo</p>
-          <ul>
-            <li>Led cross-functional teams, ran sprint delivery and coached teams in Scrum as an Agile Trainer.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="when">2007 – Feb 2013</div>
-        <div>
-          <h3>Senior Software Engineer · Team Lead</h3>
-          <p class="org">Allion Technologies (Pvt) Ltd · Colombo</p>
-          <ul>
-            <li>Led development projects for clients in Australia, New Zealand and Canada.</li>
-          </ul>
-        </div>
-      </div>
+      <h2 class="pill">Experience</h2>
+      <ol class="tl">
+        <li>
+          <div class="when"><span>Apr 2025</span><span>Present</span></div>
+          <div class="dot"></div>
+          <div>
+            <h3>Freelance Software Developer &amp; Technology Consultant</h3>
+            <p class="org">Self-employed · Remote</p>
+            <ul>
+              <li>Designing a school management system for a private education client: fee payments first, then payroll. Currently at the pre-sales stage.</li>
+              <li>Built business websites for Frosstec Lanka (commercial refrigeration) and Ceylon Perla.</li>
+              <li>Supported pre-sales of HRMS, POS, inventory and e-commerce software, and produced website and marketing content for clients.</li>
+            </ul>
+            <div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="when"><span>Feb 2025</span><span>Mar 2025</span></div>
+          <div class="dot"></div>
+          <div>
+            <h3>Software Engineer (Ruby on Rails)</h3>
+            <p class="org">Swivel Group, Sri Lanka · Contract consultant, short-term engagement</p>
+            <ul>
+              <li>Built a barcode reading workflow with AWS Lambda and a state machine to populate invoice data automatically.</li>
+            </ul>
+            <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">AWS Lambda</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="when"><span>May 2024</span><span>Nov 2024</span></div>
+          <div class="dot"></div>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="org">FlightLogger, Denmark · Contract consultant, short-term engagement</p>
+            <ul>
+              <li>Delivered a defined set of enhancements to a production Ruby on Rails and PostgreSQL application.</li>
+              <li>Built front-end features with React, JavaScript and TypeScript.</li>
+            </ul>
+            <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">TypeScript</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="when"><span>Sep 2022</span><span>Apr 2024</span></div>
+          <div class="dot"></div>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="org">IUCN UK Branch via Exroasia · Contract consultant</p>
+            <ul>
+              <li>Worked with IUCN's Biodiversity team on systems behind the IUCN Red List of Threatened Species, which holds more than 170,000 species assessments.</li>
+              <li>Developed web applications, databases and REST APIs; reviewed pull requests, deployed to production and fixed live bugs.</li>
+              <li>Helped new developers get up to speed.</li>
+            </ul>
+            <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">PostgreSQL</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">RSpec</span><span class="tag">Elasticsearch</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="when"><span>Jan 2019</span><span>Aug 2022</span></div>
+          <div class="dot"></div>
+          <div>
+            <h3>Full Stack Software Engineer</h3>
+            <p class="org">Freelance · Remote</p>
+            <ul>
+              <li>Full-stack development, website design and ERP solution support for various projects.</li>
+            </ul>
+            <div class="tags"><span class="tag">Ruby on Rails</span><span class="tag">React</span><span class="tag">.NET Core</span><span class="tag">SQL Server</span></div>
+          </div>
+        </li>
+        <li>
+          <div class="when"><span>Mar 2016</span><span>Feb 2018</span></div>
+          <div class="dot"></div>
+          <div>
+            <h3>Project Manager · Senior Scrum Master</h3>
+            <p class="org">Rezgateway (Pvt) Ltd &amp; Epic Lanka (Pvt) Ltd · Colombo</p>
+            <ul>
+              <li>Led cross-functional teams, ran sprint delivery and coached teams in Scrum as an Agile Trainer.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="when"><span>2007</span><span>Feb 2013</span></div>
+          <div class="dot"></div>
+          <div>
+            <h3>Senior Software Engineer · Team Lead</h3>
+            <p class="org">Allion Technologies (Pvt) Ltd · Colombo</p>
+            <ul>
+              <li>Led development projects for clients in Australia, New Zealand and Canada.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section>
-      <h2>Recent projects</h2>
+      <h2 class="pill">Recent projects</h2>
       <div class="projects">
         <div class="card">
           <h3>School management system</h3>
@@ -292,28 +395,34 @@
     </section>
 
     <section>
-      <h2>Skills</h2>
-      <dl class="skills">
-        <dt>Languages</dt><dd>Ruby, JavaScript, TypeScript, C#, VB.NET, SQL</dd>
-        <dt>Back end</dt><dd>Ruby on Rails, REST APIs, Devise, Pundit, .NET Core, Entity Framework</dd>
-        <dt>Front end</dt><dd>React, Redux, Next.js, HTML, CSS, Bootstrap, Tailwind CSS</dd>
-        <dt>Data &amp; search</dt><dd>PostgreSQL, MS SQL Server, Elasticsearch, Firebase</dd>
-        <dt>Cloud &amp; tools</dt><dd>AWS (Lambda, S3), Docker, Heroku, Git, GitHub, Linux</dd>
-        <dt>Testing</dt><dd>RSpec, FactoryBot, Minitest</dd>
-        <dt>Ways of working</dt><dd>Agile / Scrum, AI tools for development (Claude, ChatGPT and others)</dd>
-      </dl>
+      <h2 class="pill">Education</h2>
+      <ol class="tl">
+        <li>
+          <div class="when"><span>2015</span></div>
+          <div class="dot"></div>
+          <div>
+            <h3>MBA, Project Delivery</h3>
+            <p class="org">Cardiff Metropolitan University, UK</p>
+          </div>
+        </li>
+        <li>
+          <div class="when"><span>2007</span></div>
+          <div class="dot"></div>
+          <div>
+            <h3>BCS Certificate and Diploma</h3>
+            <p class="org">British Computer Society</p>
+          </div>
+        </li>
+      </ol>
     </section>
-
-    <section>
-      <h2>Education</h2>
-      <div class="edu">
-        <div><p style="margin:0"><strong>MBA, Project Delivery</strong><br><span style="white-space:normal">Cardiff Metropolitan University, UK</span></p><span>2015</span></div>
-        <div><p style="margin:0"><strong>BCS Certificate and Diploma</strong><br><span style="white-space:normal">British Computer Society</span></p><span>2007</span></div>
-      </div>
-    </section>
-
-    <footer>© 2026 Suraj Wijethunge</footer>
   </main>
+
+  <footer class="foot">
+    <div class="stripe-blue"></div>
+    <div class="stripe-navy"></div>
+    <div class="stripe-thin"></div>
+    <p>SURAJOMNITECH.GITHUB.IO<small>© 2026 Suraj Wijethunge</small></p>
+  </footer>
 
 </div>
 </body>

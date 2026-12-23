@@ -1,7 +1,10 @@
 # surajomnitech.github.io
 
-Personal profile site for Suraj Wijethunge, software engineer and consultant (Ruby on Rails, full stack, Agile delivery).
+Portfolio of Suraj Wijethunge, founder of Omni Technologies (software) and Kiteframe (digital marketing).
 
-Live at **https://surajomnitech.github.io**
+- `index.html`: about, services, products summary, clients, technology, contact
+- `products.html`: Navitsa products and the enquiry workflow (in development)
+- `style.css`: styles for both pages
+- `media/`: logos and pictures
 
-A single static page (`index.html`) served by GitHub Pages. To show a profile photo, add `photo.jpg` next to `index.html`.
+Plain HTML and CSS, served by GitHub Pages from `main`.
